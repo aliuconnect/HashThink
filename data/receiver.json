@@ -1,0 +1,12 @@
+{
+  "user": {
+    "name": "Taha Shokouhi",
+    "email": "taho@email.com",
+    "createdAt": "22 Dec 2024"
+  },
+  "currencies": [
+    { "code": "USD", "subtext": "1 Account", "flag": "🇺🇸" },
+    { "code": "IRR", "subtext": "2 Accounts", "flag": "🇮🇷" },
+    { "code": "INR", "subtext": "1 Account", "flag": "🇮🇳" }
+  ]
+}
