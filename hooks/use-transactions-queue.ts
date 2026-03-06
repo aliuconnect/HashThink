@@ -10,10 +10,8 @@ import type { Transaction } from "@/components/TransactionsTable";
 
 export function useTransactionsQueue(enabled: boolean = true) {
   return useQuery({
-    queryKey: queryKeys.transactionsQueue.all,
+    queryKey: ["transactions", "queue"],
     queryFn: () => api.get<Transaction[]>(endpoints.transactionsQueue),
     enabled,
-    refetchInterval: 5000,
-    staleTime: 0,
   });
 }
