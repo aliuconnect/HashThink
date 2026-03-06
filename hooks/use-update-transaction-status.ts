@@ -26,7 +26,7 @@ export function useUpdateTransactionStatus(
       } as UpdateStatusBody),
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: queryKeys.transactions.list(receiverId, currency),
+        queryKey: ["transactions"],
       });
     },
   });

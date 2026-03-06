@@ -10,7 +10,7 @@ export const endpoints = {
   /** GET - all transactions (query: receiverId, currency) */
   transactions: "/transactions",
   /** PATCH - update transaction status */
-  transactionById: (id: number) => `/transactions/${id}`,
+  transactionById: (id: number) => `/transactions/${id}/status`,
   /** GET - queued transactions (if your backend supports it) */
   transactionsQueue: "/transactions",
 } as const;

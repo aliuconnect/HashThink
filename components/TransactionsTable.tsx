@@ -11,7 +11,7 @@ export interface Transaction {
   referenceNumber: string;
   to: string;
   dateTime: string;
-  paidWith: string;
+  paymentMethod: string;
   amount: string;
   amountFlagCode: "US" | "IR" | "IN";
   status: "approved" | "pending";
@@ -82,8 +82,7 @@ function formatCreationDate(
 function getCreationDate(
   tx: Transaction,
 ): { dateLine: string; timeLine: string } | null {
-  const raw =
-    tx.createdAt ?? (tx as Transaction & { created_at?: string }).created_at;
+  const raw = tx.createdAt;
   return formatCreationDate(raw);
 }
 
@@ -187,7 +186,7 @@ export function TransactionsTable({
               </td>
               <td className="py-4 pr-4 text-sm text-gray-600">
                 <div className="flex flex-col gap-0.5 text-left">
-                  <span>{tx.paidWith}</span>
+                  <span>{tx.paymentMethod}</span>
                   {getPaymentMode(tx) ? (
                     <span className="text-xs text-gray-500">
                       {getPaymentMode(tx)}

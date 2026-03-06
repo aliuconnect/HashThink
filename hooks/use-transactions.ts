@@ -40,11 +40,7 @@ export function useTransactions(params: TransactionsParams, enabled = true) {
     enabled && (receiverId != null || (currency != null && currency !== ""));
 
   return useQuery({
-    queryKey: queryKeys.transactions.list(
-      String(receiverId ?? ""),
-      currency ?? "",
-      receiverName ?? undefined,
-    ),
+    queryKey: ["transactions", receiverId, currency],
     queryFn: () => fetchTransactions({ receiverId, currency, receiverName }),
     enabled: enabledQuery,
     staleTime: 30 * 1000,
